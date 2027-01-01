@@ -97,7 +97,9 @@ public static class BuildActionsTestScene
         return toggles;
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild Actions Test Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
@@ -243,13 +245,6 @@ public static class BuildActionsTestScene
         Wire(Clickable(paramGo).onMouseClick, setParam.TriggerParameter);
         Label("7. ActionTriggerAnimatorParameter\nClick: sets Spin = true",
               new Vector2(8f, 0.6f), 6f);
-
-        // 8. ActionPlayCharacterEmoteAnimation --------------------------------------
-        var emoteGo = Sprite("8_ActionPlayCharacterEmote", crate, new Vector2(15.5f, 2f));
-        var emote = emoteGo.AddComponent<ActionPlayCharacterEmoteAnimation>();
-        SetProp(emote, "characterAnimator", p => p.objectReferenceValue = animator);
-        Label("8. ActionPlayCharacterEmote\nDrives the same Animator\n(set an emote in the Inspector)",
-              new Vector2(15.5f, 0.6f), 6f);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);

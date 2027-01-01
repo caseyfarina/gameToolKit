@@ -65,7 +65,9 @@ public static class Build2DTopDownScene
         zone.onTriggerExitEvent ??= new UnityEvent();
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild 2D Top-Down Scene")]
+#endif
     public static void Build()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Every component's **?** button opens its own page or its row in the component list on the docs site
-- Hidden from the Add Component menu, still working in scenes that use them: GameUIManager (use Show UI on each manager), ActionPlatformAnimator (use PhysicsPlatformAnimator), ActionBlinkDecalOptimized (use ActionBlinkDecal), ActionPlayCharacterEmoteAnimation (use InputKeyPress with ActionTriggerAnimatorParameter), DialogueUIController
+- Hidden from the Add Component menu, still working in scenes that use them: ActionPlatformAnimator (use PhysicsPlatformAnimator), DialogueUIController
 - Example scenes use each manager's own Show UI display instead of GameUIManager
 - Adding or removing a PhysicsPlatformAnimator waypoint keeps the times evenly spaced, unless you set them by hand
 
@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README said DOTween is included. It must be installed separately
 
 ### Removed
+- **Breaking:** GameUIManager (use Show UI on each manager), ActionBlinkDecalOptimized (use ActionBlinkDecal), ActionPlayCharacterEmoteAnimation (use InputKeyPress with ActionTriggerAnimatorParameter). A project that uses them should stay on `v1.0.0`
+- Script Documentation Generator and the EGTK_Documentation scene
 - Markdown guides in `Documentation/`, replaced by https://caseyfarina.github.io/egtk-docs/
 
 ## [1.0.0] - 2025-10-28

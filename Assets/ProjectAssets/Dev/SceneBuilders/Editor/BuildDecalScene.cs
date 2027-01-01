@@ -9,12 +9,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Builds a 3D "station board" scene that demonstrates all four DecalAnimation components:
-/// ActionBlinkDecal, ActionBlinkDecalOptimized, ActionDecalSequence and
-/// ActionDecalSequenceLibrary. One large light-coloured wall is the shared projection
-/// surface; four labelled stations sit in front of it, each with its own DecalProjector(s).
+/// Builds a 3D "station board" scene that demonstrates the three DecalAnimation components:
+/// ActionBlinkDecal, ActionDecalSequence and ActionDecalSequenceLibrary. One large light-coloured wall is the shared projection
+/// surface; three labelled stations sit in front of it, each with its own DecalProjector(s).
 ///
-/// Stations 1-3 are autonomous (blink/play on start, loop). Station 4 (the Library) is
+/// Stations 1-2 are autonomous (blink/play on start, loop). Station 3 (the Library) is
 /// driven by two InputKeyPress components so a human can step through its sequences.
 ///
 /// Harness-only tooling; only the scene it produces is shipped.
@@ -100,7 +99,9 @@ public static class BuildDecalScene
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild Decal Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
@@ -141,14 +142,14 @@ public static class BuildDecalScene
         // The header sits ON the wall, not above it: at the current label size a two-line
         // block is tall enough that anything placed above the wall top (y = 9) still grows
         // down across it, which left the second line white-on-light and unreadable.
-        Label("DECAL ANIMATION STATIONS\nAll four run automatically except Station 4, which takes input.",
+        Label("DECAL ANIMATION STATIONS\nAll run automatically except Station 3, which takes input.",
               new Vector3(0f, 13.4f, wallZ - 1f), 22f, 0.55f, TextAlignmentOptions.Center);
 
-        // Stations are a 2x2 grid, not a 4-wide row. A 38x9 strip forced the camera far
+        // Stations are two on top and one below, not a wide row. A 38x9 strip forced the camera far
         // enough back to fit its width that the board filled only the middle third of a
         // 16:9 frame and the labels rendered a few pixels tall whatever their world size.
-        float[] stationX = { -6.5f, 6.5f, -6.5f, 6.5f };
-        float[] stationY = { 10f, 10f, 4.6f, 4.6f };
+        float[] stationX = { -6.5f, 6.5f, 0f };
+        float[] stationY = { 10f, 10f, 4.6f };
 
         // =====================================================================
         // Station 1 — ActionBlinkDecal (swaps whole Materials)
@@ -170,31 +171,11 @@ public static class BuildDecalScene
         }
 
         // =====================================================================
-        // Station 2 — ActionBlinkDecalOptimized (swaps a Texture on one material)
+        // Station 2 — ActionDecalSequence (flipbook of MaterialFrame)
         // =====================================================================
         {
-            DecalProjector proj = MakeProjector("Station2_ActionBlinkDecalOptimized",
+            DecalProjector proj = MakeProjector("Station2_ActionDecalSequence",
                 new Vector3(stationX[1], stationY[1], projectorZ), new Vector2(2.4f, 2.4f));
-            proj.material = Mat("Mat_OptimizedBase.mat");
-
-            ActionBlinkDecalOptimized opt = proj.gameObject.AddComponent<ActionBlinkDecalOptimized>();
-            SetProp(opt, "openEyesTexture", p => p.objectReferenceValue = Tex("Tex_OptimizedEyeOpen.png"));
-            SetProp(opt, "closedEyesTexture", p => p.objectReferenceValue = Tex("Tex_OptimizedEyeClosed.png"));
-            SetProp(opt, "texturePropertyName", p => p.stringValue = GenerateExampleAssets.DecalBaseMapProperty);
-            SetProp(opt, "timeBetweenBlinks", p => p.floatValue = 2.5f);
-            SetProp(opt, "blinkDuration", p => p.floatValue = 0.2f);
-            SetProp(opt, "blinkOnStart", p => p.boolValue = true);
-
-            Label("2. ActionBlinkDecalOptimized\nSwaps a Texture on one shared material (cheaper).\nBlinks automatically — no input needed.",
-                  new Vector3(stationX[1], stationY[1] - 1.6f, wallZ - 1f), 6.5f);
-        }
-
-        // =====================================================================
-        // Station 3 — ActionDecalSequence (flipbook of MaterialFrame)
-        // =====================================================================
-        {
-            DecalProjector proj = MakeProjector("Station3_ActionDecalSequence",
-                new Vector3(stationX[2], stationY[2], projectorZ), new Vector2(2.4f, 2.4f));
             proj.material = Mat("Mat_SeqFrame1.mat");
 
             ActionDecalSequence seq = proj.gameObject.AddComponent<ActionDecalSequence>();
@@ -208,16 +189,16 @@ public static class BuildDecalScene
             SetProp(seq, "playOnStart", p => p.boolValue = true);
             SetProp(seq, "loop", p => p.boolValue = true);
 
-            Label("3. ActionDecalSequence\nFlipbook of material frames with custom timing.\nLoops automatically — no input needed.",
-                  new Vector3(stationX[2], stationY[2] - 1.6f, wallZ - 1f), 6.5f);
+            Label("2. ActionDecalSequence\nFlipbook of material frames with custom timing.\nLoops automatically — no input needed.",
+                  new Vector3(stationX[1], stationY[1] - 1.6f, wallZ - 1f), 6.5f);
         }
 
         // =====================================================================
-        // Station 4 — ActionDecalSequenceLibrary (switches between sequences)
+        // Station 3 — ActionDecalSequenceLibrary (switches between sequences)
         // =====================================================================
         {
-            var libGo = new GameObject("Station4_ActionDecalSequenceLibrary");
-            libGo.transform.position = new Vector3(stationX[3], stationY[3], projectorZ);
+            var libGo = new GameObject("Station3_ActionDecalSequenceLibrary");
+            libGo.transform.position = new Vector3(stationX[2], stationY[2], projectorZ);
 
             // Three small sub-patches, each its own ActionDecalSequence (RequireComponent
             // needs its own DecalProjector per instance). Only the active one animates;
@@ -234,8 +215,8 @@ public static class BuildDecalScene
 
             for (int i = 0; i < subSeqs.Length; i++)
             {
-                DecalProjector subProj = MakeProjector($"Station4_Seq{subSeqs[i].label}",
-                    new Vector3(stationX[3] + offsets[i], stationY[3], projectorZ),
+                DecalProjector subProj = MakeProjector($"Station3_Seq{subSeqs[i].label}",
+                    new Vector3(stationX[2] + offsets[i], stationY[2], projectorZ),
                     new Vector2(1.3f, 1.3f), libGo.transform);
 
                 string prefix = subSeqs[i].prefix;
@@ -266,22 +247,22 @@ public static class BuildDecalScene
             SetProp(library, "playOnStart", p => p.boolValue = true);
 
             // -- Input: N steps to the next sequence, R resets to the first --------------
-            var keyNext = new GameObject("Station4_Input_Next");
-            keyNext.transform.position = new Vector3(stationX[3], stationY[3] + 1.9f, projectorZ);
+            var keyNext = new GameObject("Station3_Input_Next");
+            keyNext.transform.position = new Vector3(stationX[2], stationY[2] + 1.9f, projectorZ);
             InputKeyPress next = keyNext.AddComponent<InputKeyPress>();
             SetInlineBinding(next, "activation", "<Keyboard>/n");
             next.onPressEvent ??= new UnityEvent();
             UnityEventTools.AddVoidPersistentListener(next.onPressEvent, library.PlayNextSequence);
 
-            var keyReset = new GameObject("Station4_Input_Reset");
-            keyReset.transform.position = new Vector3(stationX[3], stationY[3] + 1.5f, projectorZ);
+            var keyReset = new GameObject("Station3_Input_Reset");
+            keyReset.transform.position = new Vector3(stationX[2], stationY[2] + 1.5f, projectorZ);
             InputKeyPress reset = keyReset.AddComponent<InputKeyPress>();
             SetInlineBinding(reset, "activation", "<Keyboard>/r");
             reset.onPressEvent ??= new UnityEvent();
             UnityEventTools.AddIntPersistentListener(reset.onPressEvent, library.PlaySequence, 0);
 
-            Label("4. ActionDecalSequenceLibrary\nSwitches between several ActionDecalSequence.\nPress N: next sequence   Press R: reset to first",
-                  new Vector3(stationX[3], stationY[3] - 1.6f, wallZ - 1f), 6.5f);
+            Label("3. ActionDecalSequenceLibrary\nSwitches between several ActionDecalSequence.\nPress N: next sequence   Press R: reset to first",
+                  new Vector3(stationX[2], stationY[2] - 1.6f, wallZ - 1f), 6.5f);
         }
 
         EditorSceneManager.MarkSceneDirty(scene);

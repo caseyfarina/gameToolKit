@@ -35,7 +35,9 @@ public static class Build2DExampleScene
         return go;
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild 2D Example Scene")]
+#endif
     public static void Build()
     {
         UnityEngine.SceneManagement.Scene scene =

@@ -20,7 +20,9 @@ public static class ReorganizeAssets
 
     private static readonly List<string> Log = new List<string>();
 
+#if EGTK_DEV
     [MenuItem("EGTK/Reorganize Assets Folder")]
+#endif
     public static void Run()
     {
         Log.Clear();

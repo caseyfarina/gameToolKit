@@ -162,9 +162,8 @@ Font: `Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset`
 
 ### Generate assets, do not borrow them
 
-The only audio in the project lives in `ProjectAssets/ThirdParty/StarterAssets` and the only
-animator controllers come from Unity samples. Referencing either from a shipped scene
-repeats the packaging bug in CLAUDE.md § Known Issues.
+Nothing outside the package may be referenced from a shipped scene, including the greybox pieces
+and footsteps in `ProjectAssets/ThirdParty/StarterAssets`.
 
 `GenerateExampleAssets.cs` writes sound effects and an Animator Controller into
 `ExampleScenes/GeneratedAssets/`, owned by the package. Extend it rather than reaching into

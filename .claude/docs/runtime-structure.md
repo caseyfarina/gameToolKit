@@ -6,7 +6,7 @@ Complete inventory of all educational scripts in the eventGameToolKit.
 
 ```
 Runtime/
-├── Actions/              # Event target components (22 scripts)
+├── Actions/              # Event target components (20 scripts)
 │   ├── Audio/           # Sound playback
 │   ├── DecalAnimation/  # URP decal material animations
 │   ├── Display/         # UI text and images
@@ -17,7 +17,7 @@ Runtime/
 ├── CharacterControllers/ # Player and enemy controllers (8 scripts)
 │   ├── Enemy/           # AI enemy controllers
 │   └── Player/          # Player controllers
-├── Game/                # Game managers (14 scripts)
+├── Game/                # Game managers (13 scripts)
 ├── Input/               # Event source components (12 scripts)
 ├── Interfaces/          # Core interfaces (2 interfaces)
 ├── Variables/           # Internal persistence (1 script)
@@ -135,7 +135,7 @@ Event sources triggered by player input or game state.
 
 ---
 
-## Action Components (22 scripts)
+## Action Components (20 scripts)
 
 **Location**: `Runtime/Actions/`
 
@@ -178,12 +178,6 @@ Event targets that perform actions when triggered.
 - Randomized timing with configurable variation
 - Manual BlinkOnce() method
 - 2 UnityEvents: onBlinkStart, onBlinkComplete
-
-#### ActionBlinkDecalOptimized.cs
-- Optimized texture-based blinking (more efficient)
-- Creates material instance automatically
-- Configurable shader property (default "_BaseMap" for URP)
-- Recommended for scenes with multiple blinking characters
 
 ### Display (3 scripts + 1 helper)
 
@@ -231,11 +225,6 @@ Event targets that perform actions when triggered.
 - Sequential event triggering with delays
 - Chain multiple events with custom timing
 - Loop support for repeating sequences
-
-#### ActionPlayCharacterEmoteAnimation.cs
-- Trigger character animations via events
-- String-based animation trigger names
-- Works with Unity Animator
 
 #### ActionTriggerAnimatorParameter.cs
 - Set Animator parameters via events
@@ -518,14 +507,6 @@ Manager systems for health, score, audio, state, etc.
 - Periodic event system (e.g., every 10 seconds)
 - Automatic pause/resume with GameStateManager
 - For count-up bar: set Total Time as the 100% reference duration
-
-### GameUIManager.cs
-- **Hidden from the Add Component menu** (`[AddComponentMenu("")]`); kept for existing scenes
-- UI data display system with DOTween animations
-- Score display with punch scale animations
-- Health bar with smooth value tweening and color transitions
-- Timer display with multiple formats
-- Victory text with score and time summary
 
 ### GameAudioManager.cs
 - Audio system with mixer integration

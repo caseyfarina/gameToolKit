@@ -61,7 +61,9 @@ public static class BuildSceneFlowTestScene
         return mi;
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild Scene Flow Test Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(

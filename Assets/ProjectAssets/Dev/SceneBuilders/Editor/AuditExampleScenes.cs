@@ -27,7 +27,9 @@ public static class AuditExampleScenes
 {
     private const string OutPath = "Temp/egtk_scene_audit.txt";
 
+#if EGTK_DEV
     [MenuItem("EGTK/Audit Example Scenes")]
+#endif
     public static void Run()
     {
         var scenes = Directory.GetFiles("Assets/eventGameToolKit/ExampleScenes", "*.unity")

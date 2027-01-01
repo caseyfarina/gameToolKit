@@ -43,7 +43,9 @@ public static class BuildPhysics2DTestScene
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild 2D Physics Test Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
