@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Add Component menu groups: **EGTK > Starter** (18 components to learn first), Input, Actions, Game, Characters, Physics, Animation, Puzzle, Effects, 2D, UI, Utilities, Advanced
+- **EGTK > Zip Project for Help** in the top menu saves the whole project as a zip on the Desktop, without Library, so a student who is stuck can send it
 - **Space Evenly** button on PhysicsPlatformAnimator when waypoint times are uneven
 
 ### Changed
