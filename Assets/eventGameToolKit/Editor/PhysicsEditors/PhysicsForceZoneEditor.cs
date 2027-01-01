@@ -163,5 +163,7 @@ public class PhysicsForceZoneEditor : Editor
         EditorGUILayout.PropertyField(onForceAppliedToObjectProp, new GUIContent("On Force Applied To Object"));
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

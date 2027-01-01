@@ -4,6 +4,15 @@ Recent updates, refactorings, and improvements to the eventGameToolKit.
 
 ---
 
+## January 2027 - "Called by" List in Every Inspector
+
+Every component's Inspector now ends with a **Called by** foldout listing the events in the open scenes
+that call it: the object, the event, and the function with its argument. Identical callers share a row,
+Play mode shows when each last fired, and rows are flagged when the caller is off or the function is gone.
+See [Custom Editors Guide](custom-editors.md#the-called-by-list).
+
+---
+
 ## January 2027 - Simplification: menus, docs on the website, example scene fixes
 
 - All 76 MonoBehaviours carry `[AddComponentMenu]`. Five are hidden with an empty path: GameUIManager, ActionPlatformAnimator, ActionBlinkDecalOptimized, ActionPlayCharacterEmoteAnimation, DialogueUIController. No script was deleted, so existing scenes keep their components.

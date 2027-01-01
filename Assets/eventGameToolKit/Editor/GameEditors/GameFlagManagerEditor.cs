@@ -33,5 +33,7 @@ public class GameFlagManagerEditor : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("onFlagCleared"));
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

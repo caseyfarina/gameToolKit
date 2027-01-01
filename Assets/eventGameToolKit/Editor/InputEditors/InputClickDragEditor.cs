@@ -91,5 +91,7 @@ public class InputClickDragEditor : Editor
         EditorGUILayout.PropertyField(onDraggedProp);
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

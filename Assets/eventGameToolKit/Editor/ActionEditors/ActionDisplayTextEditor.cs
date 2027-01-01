@@ -144,6 +144,8 @@ public class ActionDisplayTextEditor : Editor
         }
 
         EditorGUILayout.Space();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

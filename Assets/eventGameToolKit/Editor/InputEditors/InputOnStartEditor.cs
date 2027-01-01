@@ -62,5 +62,7 @@ public class InputOnStartEditor : Editor
             "Order of execution:  Awake() → (all objects) → Start() → (optional delay) → On Start event\n\n" +
             "When in doubt, use On Start — it works correctly in almost every situation.",
             MessageType.None);
+
+        EGTKCalledBy.Draw(this);
     }
 }

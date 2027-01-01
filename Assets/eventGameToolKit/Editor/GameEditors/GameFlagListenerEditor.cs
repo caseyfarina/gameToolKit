@@ -46,5 +46,7 @@ public class GameFlagListenerEditor : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("onFlagBecameCleared"), new GUIContent("Flag Became Cleared"));
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

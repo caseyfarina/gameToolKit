@@ -142,6 +142,8 @@ public class ActionDecalSequenceEditor : Editor
         {
             Repaint();
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     private float CalculateTotalDuration()

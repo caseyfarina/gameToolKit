@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "EventGameToolkit.Runtime",
+        "EventGameToolkit.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

@@ -168,6 +168,8 @@ public class PhysicsPlatformAnimatorEditor : Editor
         }
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private SerializedProperty NormalizedTime(int index)

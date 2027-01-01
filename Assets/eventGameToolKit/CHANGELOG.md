@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- "Called by" list at the bottom of every component's Inspector, showing which events in the open
+  scenes call it
 - Add Component menu groups: **EGTK > Starter** (18 components to learn first), Input, Actions, Game, Characters, Physics, Animation, Puzzle, Effects, 2D, UI, Utilities, Advanced
 - **Space Evenly** button on PhysicsPlatformAnimator when waypoint times are uneven
 

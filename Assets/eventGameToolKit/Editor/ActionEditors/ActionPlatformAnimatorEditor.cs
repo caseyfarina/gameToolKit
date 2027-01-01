@@ -175,5 +175,7 @@ public class ActionPlatformAnimatorEditor : Editor
         }
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

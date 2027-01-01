@@ -309,6 +309,8 @@ public class ActionDialogueSequenceEditor : Editor
         {
             UpdatePreview();
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

@@ -158,5 +158,7 @@ public class PuzzleSequenceCheckerEditor : Editor
         EditorGUILayout.PropertyField(onResetProp,           new GUIContent("On Reset"));
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

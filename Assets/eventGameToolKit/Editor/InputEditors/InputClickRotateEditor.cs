@@ -108,5 +108,7 @@ public class InputClickRotateEditor : Editor
         EditorGUILayout.PropertyField(onRotatedProp);
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

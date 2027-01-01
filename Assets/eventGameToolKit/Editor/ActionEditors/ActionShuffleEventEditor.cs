@@ -170,5 +170,7 @@ public class ActionShuffleEventEditor : Editor
         // Repaint continuously in play mode so progress updates
         if (Application.isPlaying)
             Repaint();
+
+        EGTKCalledBy.Draw(this);
     }
 }

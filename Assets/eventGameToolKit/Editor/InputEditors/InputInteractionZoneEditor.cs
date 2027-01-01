@@ -142,5 +142,7 @@ public class InputInteractionZoneEditor : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("onExit"),  new GUIContent(exitLabel));
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

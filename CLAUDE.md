@@ -204,7 +204,8 @@ When adding, renaming, or modifying scripts, update these files before committin
 | New script added | `runtime-structure.md`, CLAUDE.md script count, add `[AddComponentMenu]` and `[HelpURL]` attributes |
 | Script renamed or removed | `runtime-structure.md`, `custom-editors.md` (if applicable), `components.js` in `egtk-docs` |
 | New `[SerializeField]` on a script with a custom editor | The editor script (see [Custom Editors Guide](.claude/docs/custom-editors.md)) |
-| New custom editor created | `custom-editors.md` table |
+| New custom editor created | `custom-editors.md` table; end `OnInspectorGUI` with `EGTKCalledBy.Draw(this)` |
+| New component without a custom editor | Add a line to `Editor/CalledBy/EGTKDefaultEditor.cs` so it shows "Called by" |
 | Public API changed | XML doc comments in the script |
 | New documentation page published | Update `[HelpURL]` on all components that page covers, and `EGTK_PAGES` in `egtk-docs/components.js` to match |
 | New student-facing component added | Add a row to the website catalog (`egtk-docs` repo) — the site does not update itself |
@@ -476,7 +477,9 @@ Runtime breakdown (`Assets/eventGameToolKit/Runtime/`, verified against disk):
 | `Interfaces/` | 2 | `ISpawnPointProvider`, `ITeleportableCharacter` |
 | **Total** | **82** | |
 
-`Editor/` holds 32 files: 29 with `[CustomEditor]` plus 3 documentation tools in `Editor/Documentation/`.
+`Editor/` holds 36 files: 29 custom editors, 3 documentation tools in `Editor/Documentation/`, and 4 for
+the "Called by" list in `Editor/CalledBy/`. The grep below reports 30 because `EGTKDefaultEditor.cs`
+also matches.
 
 **Counting rule**: the totals above are raw `.cs` file counts. Not every file is a student-facing
 component — `StopMotionJob`, `GameData`, `EGTKPhysics`, `EGTKInput`, `ISpawnPointProvider`,
@@ -606,7 +609,7 @@ Tilemap, which keeps the package free of the 2D Tilemap authoring dependency.
 
 ### Tests
 
-`Assets/ProjectAssets/Dev/Tests/` — outside the package, so never shipped. 14 EditMode + 67 PlayMode (2026-10-13).
+`Assets/ProjectAssets/Dev/Tests/` — outside the package, so never shipped. 26 EditMode + 67 PlayMode (2027-01-01).
 
 ```bash
 unity command run_tests                              # EditMode
@@ -700,6 +703,7 @@ and wait for `test_status` to report `completed`.
 | `SceneSmokeTests` | Loads every scene in Build Settings, fails on any error or exception |
 | `ScenePlayerInputTests` | One active `PlayerInput` per scene, paired to a keyboard; active character grounds |
 | `CustomEditorBindingTests` | Every `FindProperty` matches a real serialized field |
+| `CalledByTests` | The "Called by" list, and that every component shows it |
 | `ExampleSceneIntegrityTests` | Example scenes: event calls keep their target and method, and every asset ships with the package |
 | `ComponentAttributeTests` | Every component is in the EGTK menu (or hidden) and its ? button opens a specific page |
 | `EGTKPhysicsTests`, `EGTKPhysicsPickingTests` | 2D/3D detection and screen-point picking |
