@@ -66,7 +66,7 @@ Event sources triggered by player input or game state.
 - Visual feedback (material changes, disable effects)
 - Excellent gizmos showing spawn position and offset
 - Tag-based filtering for player detection
-- See [Checkpoint Quick Start Guide](../CheckpointSystem_QuickStart.md)
+- See https://caseyfarina.github.io/egtk-docs/respawn.html#checkpoints
 
 ### InputQuitGame.cs
 - Application quit on Escape key press
@@ -131,7 +131,7 @@ Event sources triggered by player input or game state.
 - Proximity + keypress interaction zone (the "press E to open" pattern)
 - Fires enter/exit events and a separate interact event on the configured key
 - Has a custom editor (InputInteractionZoneEditor)
-- See [InteractionZone_QuickStart.md](../../Assets/eventGameToolKit/Documentation/InteractionZone_QuickStart.md)
+- See https://caseyfarina.github.io/egtk-docs/input.html#zones
 
 ---
 
@@ -312,7 +312,7 @@ Event targets that perform actions when triggered.
 #### ActionTeleportToTransform.cs
 - Moves a target object to a destination Transform
 - Handles CharacterController disable/re-enable so teleports are not fought by physics
-- See [ActionTeleportToTransform_QuickStart.md](../../Assets/eventGameToolKit/Documentation/ActionTeleportToTransform_QuickStart.md)
+- See https://caseyfarina.github.io/egtk-docs/respawn.html#teleport
 
 #### ActionDestroyObject.cs
 - Destroys a target GameObject, optionally after a delay
@@ -374,7 +374,7 @@ Controllers for player and enemy characters.
 - TeleportTo() method for portals, cutscenes, respawns
 - 9 UnityEvents for no-code interaction (includes onCursorLockChanged)
 - Extensive debug gizmos
-- **Documentation**: See CharacterControllerFP_Documentation.md
+- **Documentation**: https://caseyfarina.github.io/egtk-docs/character-controllers.html#fp-setup
 
 #### CharacterControllerCC.cs
 - CharacterController-based humanoid controller (Unity TPC style)
@@ -393,7 +393,7 @@ Controllers for player and enemy characters.
 - TeleportTo() method for portals, cutscenes, respawns
 - 9 UnityEvents for no-code interaction (includes onSpawnPointUsed, onTeleport)
 - Extensive debug gizmos
-- **Documentation**: See CharacterControllerCC_Documentation.md
+- **Documentation**: https://caseyfarina.github.io/egtk-docs/character-controllers.html#cc-setup
 
 #### PhysicsBallPlayerController.cs
 - Ball-based player controller (Rigidbody physics)
@@ -442,9 +442,8 @@ Controllers for player and enemy characters.
 
 #### EnemyControllerCC.cs
 - CharacterController-based enemy AI
-- Pathfinding and chase behavior
-- Jump and obstacle avoidance
-- Works with NavMesh for advanced AI
+- Chase, patrol, leash and return-to-origin behavior (walks straight at its target; no NavMesh or pathfinding)
+- Jump modes, including jumping when it hits an obstacle
 
 ---
 
@@ -521,6 +520,7 @@ Manager systems for health, score, audio, state, etc.
 - For count-up bar: set Total Time as the 100% reference duration
 
 ### GameUIManager.cs
+- **Hidden from the Add Component menu** (`[AddComponentMenu("")]`); kept for existing scenes
 - UI data display system with DOTween animations
 - Score display with punch scale animations
 - Health bar with smooth value tweening and color transitions
@@ -554,7 +554,7 @@ Manager systems for health, score, audio, state, etc.
 - RestoreScore() and RestoreHealth() - automatic game state restoration
 - 3 UnityEvents: onCheckpointSaved, onCheckpointRestored, onPositionSaved
 - Works seamlessly with InputCheckpointZone
-- See [Checkpoint Quick Start Guide](../CheckpointSystem_QuickStart.md)
+- See https://caseyfarina.github.io/egtk-docs/respawn.html#checkpoints
 
 ### GameSceneManager.cs
 - Scene loading for multi-scene games with persistent player and UI
@@ -660,6 +660,7 @@ Physics-based systems for forces, platforms, and movement.
 - Works with PhysicsPlatformStick for player attachment
 
 #### ActionPlatformAnimator.cs
+- **Hidden from the Add Component menu** (`[AddComponentMenu("")]`); kept for existing scenes
 - Non-physics platform animation (transform-based)
 - Waypoint movement with DOTween
 - Simpler than physics version but no physics interaction

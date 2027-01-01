@@ -50,7 +50,8 @@ public enum MovementSpace
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(PlayerInput))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html")]
+[AddComponentMenu("EGTK/Starter/Character Controller CC")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html#cc-setup")]
 public class CharacterControllerCC : MonoBehaviour
 {
     [Header("Movement Settings")]

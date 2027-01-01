@@ -128,8 +128,6 @@ folders with `mv` orphans `.meta` files and silently breaks every scene referenc
 ### Key Files
 
 - **`InputSystem_Actions.inputactions`** - Unity Input System configuration
-- **`CharacterControllerCC_Documentation.md`** - Complete character controller guide
-- **`DecalAnimationSystem_Documentation.md`** - URP decal animation guide
 
 ## Unity Packages Used
 
@@ -203,16 +201,16 @@ When adding, renaming, or modifying scripts, update these files before committin
 
 | What changed | Files to update |
 |---|---|
-| New script added | `runtime-structure.md`, `ComponentQuickReference.md`, CLAUDE.md script count, add `[HelpURL]` attribute |
-| Script renamed or removed | `runtime-structure.md`, `ComponentQuickReference.md`, `custom-editors.md` (if applicable) |
+| New script added | `runtime-structure.md`, CLAUDE.md script count, add `[AddComponentMenu]` and `[HelpURL]` attributes |
+| Script renamed or removed | `runtime-structure.md`, `custom-editors.md` (if applicable), `components.js` in `egtk-docs` |
 | New `[SerializeField]` on a script with a custom editor | The editor script (see [Custom Editors Guide](.claude/docs/custom-editors.md)) |
 | New custom editor created | `custom-editors.md` table; end `OnInspectorGUI` with `EGTKCalledBy.Draw(this)` |
 | New component without a custom editor | Add a line to `Editor/CalledBy/EGTKDefaultEditor.cs` so it shows "Called by" |
 | Public API changed | XML doc comments in the script |
-| New documentation page published | Update `[HelpURL]` on all components that page covers |
+| New documentation page published | Update `[HelpURL]` on all components that page covers, and `EGTK_PAGES` in `egtk-docs/components.js` to match |
 | New student-facing component added | Add a row to the website catalog (`egtk-docs` repo) — the site does not update itself |
 
-**`ComponentQuickReference.md`** (`Assets/eventGameToolKit/Documentation/`) is the student-facing one-page guide. It must stay current — students use it to discover what components exist.
+**Do not add Markdown guides to the package.** Student documentation lives on the website only.
 
 ### Adding New Fields to Components
 
@@ -266,10 +264,18 @@ public class GameHealthManager : MonoBehaviour
 ```
 
 - If the component has a dedicated deep-dive page, link to that page directly.
-- If no dedicated page exists yet, link to the index: `https://caseyfarina.github.io/egtk-docs/`
+- If no dedicated page exists yet, link to the component's catalog row: `https://caseyfarina.github.io/egtk-docs/index.html#ComponentName`. Never link to the bare site root.
 - When a new documentation page is published, update all relevant components to point to it.
 
 The `[HelpURL]` line goes **after** any `[RequireComponent]` attributes and **before** `public class`.
+
+### Add Component Menu (`[AddComponentMenu]`)
+
+**Every component MUST have `[AddComponentMenu("EGTK/<Group>/<Name With Spaces>")]`**, on the line above `[HelpURL]`.
+Groups: Starter, Input, Actions, Game, Characters, Physics, Animation, Puzzle, Effects, 2D, UI, Utilities, Advanced.
+
+- **Starter** is a fixed set of 18 to learn first, mirrored by `EGTK_STARTER` in `egtk-docs/components.js`. Add to it sparingly.
+- **To retire a component, hide it, never delete it.** Use `[AddComponentMenu("")]`. Deleting a script breaks every student scene that uses it. List it in `EGTK_HIDDEN` in `components.js` with its replacement.
 
 ### Documentation Strategy — Transitioning to the Website
 
@@ -407,7 +413,7 @@ For objects that need to remember one-time events across scene loads (doors open
 
 **GameHealthManager**, **GameCollectionManager**, and **GameInventoryManager** all support optional self-contained UI toggled via `showUI`. When enabled, the manager creates its own Canvas at runtime — no GameUIManager wiring needed.
 
-**Important**: Students should use EITHER the individual controls (Option A) OR GameUIManager (Option B), never both on the same manager. Mixing them creates duplicate overlapping displays. See [GameUI_QuickStart.md](Assets/eventGameToolKit/Documentation/GameUI_QuickStart.md) for student guidance.
+**Important**: Students should use EITHER the individual controls (Option A) OR GameUIManager (Option B), never both on the same manager. Mixing them creates duplicate overlapping displays. See https://caseyfarina.github.io/egtk-docs/ui.html for student guidance. `GameUIManager` is hidden from the Add Component menu; new scenes use Option A.
 
 **GameTimerManager** also supports self-contained UI: a clock text display (with optional gradient color) and a fill bar (with gradient), both with independent positioning controls. Count-down timers automatically use `startTime` as 100%; count-up timers require `totalTime` to be set for bar/gradient to work.
 
@@ -603,7 +609,7 @@ Tilemap, which keeps the package free of the 2D Tilemap authoring dependency.
 
 ### Tests
 
-`Assets/ProjectAssets/Dev/Tests/` — outside the package, so never shipped. 22 EditMode + 67 PlayMode (2027-01-01).
+`Assets/ProjectAssets/Dev/Tests/` — outside the package, so never shipped. 26 EditMode + 67 PlayMode (2027-01-01).
 
 ```bash
 unity command run_tests                              # EditMode
@@ -698,6 +704,8 @@ and wait for `test_status` to report `completed`.
 | `ScenePlayerInputTests` | One active `PlayerInput` per scene, paired to a keyboard; active character grounds |
 | `CustomEditorBindingTests` | Every `FindProperty` matches a real serialized field |
 | `CalledByTests` | The "Called by" list, and that every component shows it |
+| `ExampleSceneIntegrityTests` | Example scenes: event calls keep their target and method, and every asset ships with the package |
+| `ComponentAttributeTests` | Every component is in the EGTK menu (or hidden) and its ? button opens a specific page |
 | `EGTKPhysicsTests`, `EGTKPhysicsPickingTests` | 2D/3D detection and screen-point picking |
 | `EGTKInputTests` | Input System reads via a virtual keyboard and mouse |
 | `InputTriggerZoneTests`, `InputMouseInteraction2DTests` | Trigger and click behaviour, 2D and 3D |
@@ -723,20 +731,9 @@ consecutive frames. Anything timing dependent belongs in a PlayMode test.
 
 ## Known Issues
 
-**The package depends on assets it does not ship.** A transitive GUID walk found four
-references from package content into `ProjectAssets/ThirdParty/`:
-
-| Asset | Lives in | Referenced by |
-|---|---|---|
-| `Armature_Arms_RGB.tif` | StarterAssets | `eventGameToolKit/Materials/alwaysOnTop.mat` |
-| `UI_Icon_Jump.png` | StarterAssets | `storeExample.unity` |
-| `CircleSprite.png` | Cinemachine Samples | `storeExample.unity` |
-| `GlowingGold.mat` | Cinemachine Samples | `checkPointExample.unity` |
-
-A student installing via Package Manager gets a material with a missing texture and two
-example scenes with missing assets. Copying Unity's sample assets into a public repo is a
-licensing grey area, so the fix is to replace these four references with assets the package
-owns. This is why StarterAssets and Samples were kept rather than deleted.
+**`Samples~/ExampleScenes/physicsController.unity` is broken** (missing scripts and outside-package materials). See
+[Example scene audit](.claude/docs/example-scene-audit.md), phase 2. The scenes in `ExampleScenes/` no longer depend on
+anything outside the package; `ExampleSceneIntegrityTests` fails if one does.
 
 ---
 

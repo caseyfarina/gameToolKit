@@ -22,7 +22,7 @@
     "email": "casey@example.com",
     "url": "https://github.com/caseyfarina"
   },
-  "documentationUrl": "https://github.com/caseyfarina/eventGameToolKit#readme",
+  "documentationUrl": "https://caseyfarina.github.io/egtk-docs/",
   "changelogUrl": "https://github.com/caseyfarina/eventGameToolKit/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/caseyfarina/eventGameToolKit/blob/main/LICENSE",
   "dependencies": {

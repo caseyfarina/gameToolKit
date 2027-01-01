@@ -7,7 +7,8 @@ using DG.Tweening;
 /// Designed to be placed on a child GameObject of the player or any rotating object.
 /// Common use: Bullet spawners, magic projectiles, arrows, rockets, or any forward-firing projectile system.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Spawn Projectile")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/examples/projectile.html")]
 public class ActionSpawnProjectile : MonoBehaviour
 {
     [Header("Projectile Settings")]
@@ -225,6 +226,8 @@ public class ActionSpawnProjectile : MonoBehaviour
 /// Automatically added to spawned projectiles by ActionSpawnProjectile.
 /// Works with or without Rigidbody components.
 /// </summary>
+[AddComponentMenu("")] // Added by ActionSpawnProjectile, never by hand
+[HelpURL("https://caseyfarina.github.io/egtk-docs/examples/projectile.html")]
 public class ProjectileVelocity : MonoBehaviour
 {
     private Vector3 velocity;

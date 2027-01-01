@@ -21,7 +21,8 @@ public class ShuffleEntry
 /// before the sequence resets and reshuffles. Based on the urn model from probability theory.
 /// Common use: non-repeating random rewards, varied NPC dialogue, procedural level variety.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Shuffle Event")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionShuffleEvent")]
 public class ActionShuffleEvent : MonoBehaviour
 {
     [Header("Entries")]

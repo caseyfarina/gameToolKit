@@ -36,7 +36,9 @@ public class PhysicsPlatformAnimatorEditor : Editor
 
         EditorGUILayout.LabelField("Waypoint Configuration", EditorStyles.boldLabel);
 
-        int newSize = EditorGUILayout.IntField("Number of Waypoints", waypointsProp.arraySize);
+        int oldSize = waypointsProp.arraySize;
+        bool wasEvenlySpaced = IsEvenlySpaced();
+        int newSize = EditorGUILayout.IntField("Number of Waypoints", oldSize);
 
         // Detect if a waypoint was added
         if (newSize > waypointsProp.arraySize)
@@ -99,6 +101,17 @@ public class PhysicsPlatformAnimatorEditor : Editor
             }
         }
 
+        // Keep even timing even when the count changes, but never touch hand-set times
+        if (waypointsProp.arraySize != oldSize && wasEvenlySpaced)
+        {
+            SpaceEvenly();
+        }
+
+        if (waypointsProp.arraySize > 2 && !IsEvenlySpaced() && GUILayout.Button("Space Evenly"))
+        {
+            SpaceEvenly();
+        }
+
         EditorGUILayout.Space();
 
         // Display waypoint array with custom layout
@@ -157,5 +170,30 @@ public class PhysicsPlatformAnimatorEditor : Editor
         serializedObject.ApplyModifiedProperties();
 
         EGTKCalledBy.Draw(this);
+    }
+
+    private SerializedProperty NormalizedTime(int index)
+    {
+        return waypointsProp.GetArrayElementAtIndex(index).FindPropertyRelative("normalizedTime");
+    }
+
+    private bool IsEvenlySpaced()
+    {
+        int count = waypointsProp.arraySize;
+        if (count < 2) return true;
+        for (int i = 0; i < count; i++)
+        {
+            if (!Mathf.Approximately(NormalizedTime(i).floatValue, (float)i / (count - 1))) return false;
+        }
+        return true;
+    }
+
+    private void SpaceEvenly()
+    {
+        int count = waypointsProp.arraySize;
+        for (int i = 0; i < count; i++)
+        {
+            NormalizedTime(i).floatValue = count > 1 ? (float)i / (count - 1) : 0f;
+        }
     }
 }

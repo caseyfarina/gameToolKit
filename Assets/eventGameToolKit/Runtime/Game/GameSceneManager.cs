@@ -17,7 +17,8 @@ using UnityEngine.SceneManagement;
 ///
 /// Common use: Multi-level games, hub worlds with connected areas, seamless scene transitions.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Game/Game Scene Manager")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/multi-scene.html")]
 public class GameSceneManager : MonoBehaviour
 {
     private static GameSceneManager instance;

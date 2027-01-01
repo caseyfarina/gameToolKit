@@ -80,7 +80,11 @@ pressing F in firstPerson — never loaded by the smoke test), `StopMotionPostPr
 
 Ordered by what breaks students first. Each phase ends with tests green and a sync.
 
-### Phase 1 — Package installs work (A1–A3, B1–B3)
+### Phase 1 — Package installs work (A1–A3, B1–B3) — DONE 2027-01-01
+
+Edited as scene text outside Unity, so open each scene once to confirm. `hot.mat` and `GlowingGold` became
+`yellow.mat`, the checkpoint hover material became `blue.mat`, and the two store icons became Kenney sprites.
+`ExampleSceneIntegrityTests` (EditMode) is the lock. D3 and D4 are done too.
 
 1. **Repoint the player prefab** and every scene override to `EGTK_InputSystem_Actions`; repoint
    the two `InputActionEvent` references to the matching action in the package asset. One

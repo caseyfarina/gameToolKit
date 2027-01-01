@@ -7,7 +7,8 @@ using System.Collections;
 /// Use this as an event source to trigger any action when the scene begins — no code required.
 /// Common use: opening cutscenes, intro dialogue, initial UI reveal, scene-start sound effects.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Input/Input On Start")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#InputOnStart")]
 public class InputOnStart : MonoBehaviour
 {
     [Header("Awake Event")]

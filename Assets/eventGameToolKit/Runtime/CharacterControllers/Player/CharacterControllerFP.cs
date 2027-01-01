@@ -17,7 +17,8 @@ using UnityEngine.Events;
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(PlayerInput))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html")]
+[AddComponentMenu("EGTK/Starter/Character Controller FP")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html#fp-setup")]
 public class CharacterControllerFP : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -1204,6 +1205,11 @@ public class CharacterControllerFP : MonoBehaviour
     /// Whether the cursor is currently locked
     /// </summary>
     public bool IsCursorLocked => isCursorLocked;
+
+    /// <summary>
+    /// The key that frees and re-locks the cursor
+    /// </summary>
+    public Key CursorToggleKey => cursorToggleInputKey;
 
     /// <summary>
     /// Current camera pitch angle in degrees

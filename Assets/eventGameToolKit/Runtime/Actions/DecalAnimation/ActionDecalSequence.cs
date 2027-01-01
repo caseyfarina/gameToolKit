@@ -23,7 +23,8 @@ public struct MaterialFrame
 /// Students can build custom animation sequences by adding material frames in the Inspector.
 /// </summary>
 [RequireComponent(typeof(DecalProjector))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Decal Sequence")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#sequence")]
 public class ActionDecalSequence : MonoBehaviour
 {
     [Header("Material Sequence")]

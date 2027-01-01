@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - "Called by" list at the bottom of every component's Inspector, showing which events in the open
   scenes call it
+- Add Component menu groups: **EGTK > Starter** (18 components to learn first), Input, Actions, Game, Characters, Physics, Animation, Puzzle, Effects, 2D, UI, Utilities, Advanced
+- **Space Evenly** button on PhysicsPlatformAnimator when waypoint times are uneven
+
+### Changed
+- Every component's **?** button opens its own page or its row in the component list on the docs site
+- Hidden from the Add Component menu, still working in scenes that use them: GameUIManager (use Show UI on each manager), ActionPlatformAnimator (use PhysicsPlatformAnimator), ActionBlinkDecalOptimized (use ActionBlinkDecal), ActionPlayCharacterEmoteAnimation (use InputKeyPress with ActionTriggerAnimatorParameter), DialogueUIController
+- Example scenes use each manager's own Show UI display instead of GameUIManager
+- Adding or removing a PhysicsPlatformAnimator waypoint keeps the times evenly spaced, unless you set them by hand
+
+### Fixed
+- ActionRestartScene and GameStateManager.RestartScene() ignored **On Restart: Reset To Default**, so a persisted score or inventory survived a restart
+- One Escape press both freed the cursor and quit the game in first-person scenes
+- Player prefab and example scenes used an input asset that is not in the package, so the player could not move in a package install
+- Enemies in the example scenes did no damage; projectileExample's ammo limit was disconnected
+- README said DOTween is included. It must be installed separately
+
+### Removed
+- Markdown guides in `Documentation/`, replaced by https://caseyfarina.github.io/egtk-docs/
 
 ## [1.0.0] - 2025-10-28
 

@@ -16,7 +16,8 @@ using UnityEngine.Events;
 ///
 /// The 2D counterpart of PhysicsPlatformStick.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/2d.html")]
+[AddComponentMenu("EGTK/2D/Physics Platform Stick 2D")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/2d.html#platforms")]
 public class PhysicsPlatformStick2D : MonoBehaviour
 {
     [Header("Detection")]

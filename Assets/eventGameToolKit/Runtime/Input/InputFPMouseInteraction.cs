@@ -11,7 +11,8 @@ using UnityEngine.InputSystem.Controls;
 /// For free-cursor games, use InputMouseInteraction instead.
 /// Common use: FPS interaction, picking up items, pressing buttons, opening doors.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Input/Input FP Mouse Interaction")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#mouse")]
 public class InputFPMouseInteraction : MonoBehaviour
 {
     [Header("Interaction Settings")]

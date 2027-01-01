@@ -9,7 +9,8 @@ using UnityEngine.Events;
 /// Includes immunity window to prevent teleport loops in two-way portal systems.
 /// Common use: Portal systems, fast travel, puzzle teleporters, level transitions.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Teleport To Transform")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/respawn.html#teleport")]
 public class ActionTeleportToTransform : MonoBehaviour
 {
     // Static dictionary tracks recent teleports per-object to prevent loops

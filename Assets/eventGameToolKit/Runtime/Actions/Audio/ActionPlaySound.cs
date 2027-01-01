@@ -7,6 +7,7 @@ using UnityEngine.Events;
 /// Supports randomized pitch and volume ranges for natural variation.
 /// Common use: impact sounds, footstep variation, collectible pickups, button feedback.
 /// </summary>
+[AddComponentMenu("EGTK/Starter/Action Play Sound")]
 [HelpURL("https://caseyfarina.github.io/egtk-docs/audio.html")]
 public class ActionPlaySound : MonoBehaviour
 {

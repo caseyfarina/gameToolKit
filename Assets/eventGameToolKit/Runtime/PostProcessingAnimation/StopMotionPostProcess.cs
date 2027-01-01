@@ -14,7 +14,8 @@ using Unity.Collections;
 /// This keeps smooth character translation separate from quantized pose.
 /// </summary>
 [RequireComponent(typeof(Animator))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Effects/Stop Motion Post Process")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#stop-motion")]
 public class StopMotionPostProcess : MonoBehaviour
 {
     [Tooltip("Target pose update rate. 12 = classic 'on twos', 8 = Rankin/Bass, " +

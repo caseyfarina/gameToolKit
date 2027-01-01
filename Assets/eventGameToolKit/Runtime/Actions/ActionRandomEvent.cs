@@ -25,7 +25,8 @@ public class WeightedEvent
 /// Weights are normalized automatically — students don't need to sum to 100.
 /// Common use: random rewards, branching dialogue, procedural variety, unpredictable hazards.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Random Event")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionRandomEvent")]
 public class ActionRandomEvent : MonoBehaviour
 {
     [Header("Weighted Events")]

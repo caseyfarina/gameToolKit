@@ -13,7 +13,8 @@ using UnityEngine.Events;
 ///
 /// Common use: Level entry points, scene transitions, multiplayer spawn locations.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Game/Spawn Point")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/multi-scene.html")]
 public class SpawnPoint : MonoBehaviour, ISpawnPointProvider
 {
     [Header("Spawn Point Settings")]

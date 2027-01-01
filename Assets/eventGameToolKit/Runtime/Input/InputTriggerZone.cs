@@ -11,7 +11,8 @@ using UnityEngine.Events;
 ///
 /// Common use: Damage zones, checkpoints, area triggers, hazard areas, or proximity-based events.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Input Trigger Zone")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#zones")]
 public class InputTriggerZone : MonoBehaviour
 {
     [Header("Trigger Detection")]
