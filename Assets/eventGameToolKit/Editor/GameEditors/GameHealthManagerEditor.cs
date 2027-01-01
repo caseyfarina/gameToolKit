@@ -215,6 +215,8 @@ public class GameHealthManagerEditor : Editor
         {
             UpdatePreview();
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

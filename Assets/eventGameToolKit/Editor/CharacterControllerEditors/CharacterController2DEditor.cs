@@ -59,5 +59,7 @@ public class CharacterController2DEditor : Editor
                     MessageType.Warning);
             }
         }
+
+        EGTKCalledBy.Draw(this);
     }
 }

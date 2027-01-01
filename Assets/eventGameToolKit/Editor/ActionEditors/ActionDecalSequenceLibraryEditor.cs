@@ -180,5 +180,7 @@ public class ActionDecalSequenceLibraryEditor : Editor
         {
             Repaint();
         }
+
+        EGTKCalledBy.Draw(this);
     }
 }

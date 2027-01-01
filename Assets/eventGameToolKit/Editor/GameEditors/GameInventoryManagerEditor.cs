@@ -147,6 +147,8 @@ public class GameInventoryManagerEditor : Editor
 
         if (showPreview && changed)
             UpdatePreview();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

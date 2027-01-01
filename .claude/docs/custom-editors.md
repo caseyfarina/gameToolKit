@@ -44,8 +44,8 @@ When adding new `[SerializeField]` properties to scripts with custom editors, yo
 | **GameFlagListener.cs** | `GameEditors/GameFlagListenerEditor.cs` | Flag name field with play-mode current-state readout |
 | **CharacterController2D.cs** | `CharacterControllerEditors/CharacterController2DEditor.cs` | Hides Platformer fields in Top-Down and vice versa; warns when Ground Layer is unset or a Collider2D is missing |
 
-> **Editor folder contents**: `Editor/` holds 32 `.cs` files — the 29 custom editors listed above
-> plus 3 documentation tools in `Editor/Documentation/` (`script_doc_generator.cs`,
+> **Editor folder contents**: `Editor/` holds 36 `.cs` files — the 29 custom editors listed above,
+> 4 files in `Editor/CalledBy/` (see below), plus 3 documentation tools in `Editor/Documentation/` (`script_doc_generator.cs`,
 > `SceneEventReporter.cs`, `DocumentationSceneBootstrapper.cs`) that are not Inspector code.
 > Verify the editor count with:
 >
@@ -54,7 +54,29 @@ When adding new `[SerializeField]` properties to scripts with custom editors, yo
 > ```
 
 
-**Total**: 24 scripts with custom editors
+**Total**: 29 scripts with custom editors (the command above reports 30: it also matches `EGTKDefaultEditor.cs`)
+
+---
+
+## The "Called by" List
+
+Every component's Inspector ends with a foldout listing the events in the open scenes that call it.
+
+| File in `Editor/CalledBy/` | Role |
+|---|---|
+| `EGTKEventScanner.cs` | Finds every UnityEvent connection. Draws nothing, so other tools can reuse it |
+| `EGTKEventFireTracker.cs` | Remembers when each event last fired in Play mode |
+| `EGTKCalledBy.cs` | Groups the callers into rows and draws them |
+| `EGTKDefaultEditor.cs` | Shows the list on components that have no custom editor |
+
+- **New custom editor**: end `OnInspectorGUI` with `EGTKCalledBy.Draw(this);`, and remove the component's
+  line from `EGTKDefaultEditor.cs` if it has one.
+- **New component without a custom editor**: add a line to `EGTKDefaultEditor.cs`.
+
+`CalledByTests.EveryComponentShowsTheList` fails if either step is missed.
+
+Only connections made in the Inspector are listed. Calls made from code, calls to the GameObject itself
+(such as `SetActive`), and events that have lost their target do not appear.
 
 ---
 

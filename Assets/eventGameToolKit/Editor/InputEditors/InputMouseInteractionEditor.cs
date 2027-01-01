@@ -141,5 +141,7 @@ public class InputMouseInteractionEditor : Editor
         EditorGUILayout.PropertyField(showDebugInfoProp);
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

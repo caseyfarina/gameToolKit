@@ -155,5 +155,7 @@ public class PhysicsPlatformAnimatorEditor : Editor
         }
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 }

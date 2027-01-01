@@ -266,3 +266,13 @@ Every interaction in EGTK follows the same structure:
 1. Add `InputTriggerZone` to an empty GameObject with a Trigger Collider
 2. Add `ActionPlaySound` to any GameObject with an AudioSource
 3. In `InputTriggerZone` → `On Trigger Enter Event` → drag in the `ActionPlaySound` object → select `Play()`
+
+### What makes this happen?
+
+Select any EGTK component and look for **Called by** at the bottom of its Inspector. It lists every event
+in the open scenes that calls that component. Click **Select** to jump to the object that sends the event.
+In Play mode it also shows when each event last fired.
+
+- **Red** means the function was not chosen or no longer exists.
+- **Orange** means the caller is inactive, disabled, or set to Off.
+- An event whose target is empty cannot appear here. Check the object that *sends* the event.

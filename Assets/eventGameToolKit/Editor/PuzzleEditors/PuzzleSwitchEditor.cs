@@ -104,6 +104,8 @@ public class PuzzleSwitchEditor : Editor
             EditorGUILayout.Space();
             EditorGUILayout.HelpBox("Enter Play Mode to test switch functionality", MessageType.Info);
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     // Helper to get numberOfStates from serialized property

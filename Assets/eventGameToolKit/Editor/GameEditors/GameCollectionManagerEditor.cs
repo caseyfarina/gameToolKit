@@ -226,6 +226,8 @@ public class GameCollectionManagerEditor : Editor
         {
             UpdatePreview();
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

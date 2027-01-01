@@ -115,6 +115,8 @@ public class ActionRandomEventEditor : Editor
         {
             EditorGUILayout.HelpBox("Enter Play mode to use the Trigger button.", MessageType.Info);
         }
+
+        EGTKCalledBy.Draw(this);
     }
 
     // --------------- Helpers ---------------

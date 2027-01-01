@@ -138,6 +138,8 @@ public class ActionDisplayImageEditor : Editor
         }
 
         EditorGUILayout.Space();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()

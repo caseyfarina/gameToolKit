@@ -88,5 +88,7 @@ public class PuzzleSwitchCheckerEditor : Editor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Configuration", EditorStyles.boldLabel);
         EditorGUILayout.LabelField($"Total Switches: {checker.GetTotalSwitchCount()}");
+
+        EGTKCalledBy.Draw(this);
     }
 }

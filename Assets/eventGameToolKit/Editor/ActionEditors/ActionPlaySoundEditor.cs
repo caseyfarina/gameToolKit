@@ -93,6 +93,8 @@ public class ActionPlaySoundEditor : Editor
 
         if (!Application.isPlaying)
             EditorGUILayout.HelpBox("Enter Play mode to use the Play button.", MessageType.Info);
+
+        EGTKCalledBy.Draw(this);
     }
 
     // Draws two labeled float fields side by side and enforces min <= max.

@@ -5,6 +5,12 @@ All notable changes to the Event Game Toolkit will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- "Called by" list at the bottom of every component's Inspector, showing which events in the open
+  scenes call it
+
 ## [1.0.0] - 2025-10-28
 
 ### Initial Release

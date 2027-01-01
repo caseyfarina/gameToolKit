@@ -103,6 +103,8 @@ public class ActionRandomMotionEditor : Editor
         EditorGUILayout.PropertyField(onMoveCompleteProp);
 
         serializedObject.ApplyModifiedProperties();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void DrawAxisRow(SerializedProperty toggleProp, SerializedProperty rangeProp, string axis)

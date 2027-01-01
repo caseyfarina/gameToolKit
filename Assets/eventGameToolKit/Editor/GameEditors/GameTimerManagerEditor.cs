@@ -230,6 +230,8 @@ public class GameTimerManagerEditor : Editor
 
         if (showPreview && changed)
             UpdatePreview();
+
+        EGTKCalledBy.Draw(this);
     }
 
     private void ShowPreview()
