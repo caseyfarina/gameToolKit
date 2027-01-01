@@ -343,6 +343,11 @@ status and the historical XML requirements.
 - Build Settings: Ctrl+Shift+B
 - Test Framework: Window > General > Test Runner
 
+### Student Project Zip
+**EGTK > Zip Project for Help** (`Editor/EGTKZipProject.cs`) zips `Assets`, `Packages` and
+`ProjectSettings` to the Desktop so a stuck student can send the project. It is the one top-menu item
+meant for students. It loads `System.IO.Compression` by name because Unity does not reference it by default.
+
 ### Syncing Repositories
 1. Make changes in `gameToolKit/Assets/eventGameToolKit/`
 2. Test thoroughly in Unity
