@@ -10,8 +10,8 @@ using UnityEngine.Events;
 // No [RequireComponent(typeof(Collider))]: it forces a 3D collider, and Unity then
 // refuses to add a Collider2D, making 2D collisions impossible. Start() validates that
 // some collider is present instead.
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
-[AddComponentMenu("Teaching/Input/Input Collision Enter")]
+[AddComponentMenu("EGTK/Input/Input Collision Enter")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#InputCollisionEnter")]
 public class InputCollisionEnter : MonoBehaviour
 {
     // Timing mode enumeration

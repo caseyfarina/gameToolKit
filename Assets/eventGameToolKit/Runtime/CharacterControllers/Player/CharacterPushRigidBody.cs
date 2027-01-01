@@ -7,6 +7,7 @@ using UnityEngine.Events;
 /// Common use: Pushing crates, opening doors with physics, interacting with movable objects.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
+[AddComponentMenu("EGTK/Characters/Character Push Rigid Body")]
 [HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html#pushing")]
 public class CharacterPushRigidBody : MonoBehaviour
 {

@@ -6,7 +6,8 @@ using UnityEngine.Events;
 /// Common use: Patrolling enemies, chase sequences, monster AI, or competitive racing opponents.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html")]
+[AddComponentMenu("EGTK/Characters/Enemy Controller CC")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/enemies.html")]
 public class EnemyControllerCC : MonoBehaviour
 {
     [Header("Movement Settings")]

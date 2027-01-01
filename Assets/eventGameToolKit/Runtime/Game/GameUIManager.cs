@@ -9,7 +9,9 @@ using DG.Tweening;
 /// Receives data from Game Managers via UnityEvents - does NOT manage game state itself.
 /// Enable editor preview to see and adjust UI layout before runtime.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/ui.html")]
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[HelpURL("https://caseyfarina.github.io/egtk-docs/ui.html#option-b")]
 public class GameUIManager : MonoBehaviour
 {
     [Header("UI Element Toggles")]
@@ -623,7 +625,7 @@ public class GameUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Update inventory display (wire from GameInventorySlot.onValueChanged)
+    /// Update inventory display (wire from GameCollectionManager.onValueChanged)
     /// </summary>
     public void UpdateInventory(string itemType, int count)
     {

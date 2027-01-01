@@ -7,11 +7,12 @@ using UnityEngine.SceneManagement;
 /// Manages game pause, victory states, and automatically coordinates with timers across the scene.
 /// Common use: Pause menu systems, game over screens, victory conditions, or level completion handlers.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Game State Manager")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#GameStateManager")]
 public class GameStateManager : MonoBehaviour
 {
     [Header("Quit Settings")]
-    [Tooltip("Press Escape to quit the application. Disable if you want to use Escape for something else (e.g. a pause menu).")]
+    [Tooltip("Press Escape to quit the application. Ignored while a first-person controller or lockMouseCursorToDisplay uses Escape to free the cursor. Disable if you want to use Escape for something else (e.g. a pause menu).")]
     [SerializeField] private bool quitOnEscape = true;
 
     [Header("Pause Settings")]
@@ -76,10 +77,27 @@ public class GameStateManager : MonoBehaviour
     private void Update()
     {
         if (quitOnEscape && EGTKInput.WasKeyPressedThisFrame(Key.Escape))
-            Application.Quit();
+        {
+            if (EscapeFreesCursor())
+                Debug.Log("[GameStateManager] Escape frees the mouse cursor in this scene, so it does not quit. Add InputQuitGame to quit with a key.", this);
+            else
+                Application.Quit();
+        }
 
         if (EGTKInput.WasKeyPressedThisFrame(pauseInputKey))
             TogglePause();
+    }
+
+    // One Escape press must not both free the cursor and close the game.
+    private static bool EscapeFreesCursor()
+    {
+        foreach (CharacterControllerFP fp in FindObjectsByType<CharacterControllerFP>(FindObjectsSortMode.None))
+        {
+            if (fp.isActiveAndEnabled && fp.CursorToggleKey == Key.Escape) return true;
+        }
+
+        lockMouseCursorToDisplay cursorLock = FindFirstObjectByType<lockMouseCursorToDisplay>();
+        return cursorLock != null && cursorLock.isActiveAndEnabled;
     }
 
     /// <summary>
@@ -153,6 +171,7 @@ public class GameStateManager : MonoBehaviour
     public void RestartScene()
     {
         Time.timeScale = 1f; // Ensure scene can load
+        GameData.SetIsRestart(true); // Managers with Persist Across Scenes follow their On Restart setting
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

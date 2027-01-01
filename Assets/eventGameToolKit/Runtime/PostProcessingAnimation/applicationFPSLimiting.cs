@@ -9,7 +9,8 @@ using UnityEngine;
 /// look stop motion while the rest of the game stays smooth, use
 /// StopMotionPostProcess on that character's Animator instead.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Effects/Application FPS Limiting")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#stop-motion")]
 public class applicationFPSLimiting : MonoBehaviour
 {
     [Tooltip("Framerate the whole game runs at. 6 = strong stop motion, " +

@@ -365,92 +365,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8ef175e226ecce4f9b08458286ef055, type: 3}
---- !u!1 &185369192
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 185369194}
-  - component: {fileID: 185369193}
-  m_Layer: 0
-  m_Name: GameUIManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &185369193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 185369192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22a08d9805dc94c419ea917be1ee5a01, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EventGameToolkit.Runtime::GameUIManager
-  showScore: 0
-  showHealthText: 0
-  showHealthBar: 0
-  showTimer: 0
-  showInventory: 1
-  scorePosition: {x: 60, y: -40}
-  healthTextPosition: {x: 60, y: -80}
-  healthBarPosition: {x: 60, y: -134.8}
-  healthBarSize: {x: 430.8, y: 20}
-  timerPosition: {x: 60, y: -160}
-  inventoryPosition: {x: 60, y: -65.1}
-  customFont: {fileID: 0}
-  scoreFontSize: 40
-  healthFontSize: 40
-  timerFontSize: 40
-  inventoryFontSize: 40
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  healthColorHigh: {r: 0, g: 0.509434, b: 0, a: 1}
-  healthColorMid: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  healthColorLow: {r: 1, g: 0, b: 0, a: 1}
-  animateScore: 1
-  scoreAnimationDuration: 0.3
-  scorePunchStrength: 0.2
-  animateHealth: 1
-  healthAnimationDuration: 0.2
-  animateHealthText: 0
-  healthTextAnimationDuration: 0.3
-  animateTimer: 0
-  timerPulseInterval: 1
-  timerPulseStrength: 0.1
-  animateInventory: 1
-  inventoryAnimationType: 2
-  inventoryAnimationDuration: 0.3
-  inventoryAnimationStrength: 0.69
-  scorePrefix: 'Score: '
-  healthPrefix: 'Health: '
-  timerPrefix: 'Time: '
-  inventoryPrefix: 'Items: '
-  enableEditorPreview: 1
-  onUIUpdated:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!4 &185369194
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 185369192}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 419.1018, y: 0, z: -26.75305}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1019942057}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &205257860
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,7 +1249,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1318718274}
-  - {fileID: 185369194}
   - {fileID: 1240102790}
   - {fileID: 1515373869}
   m_Father: {fileID: 0}
@@ -1659,19 +1572,7 @@ MonoBehaviour:
   barAnimationDuration: 0.2
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 185369193}
-        m_TargetAssemblyTypeName: GameUIManager, EventGameToolkit.Runtime
-        m_MethodName: UpdateInventoryCount
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onMaxReached:
     m_PersistentCalls:
       m_Calls: []
@@ -2028,7 +1929,7 @@ MonoBehaviour:
   currencySource: {fileID: 1240102791}
   items:
   - itemName: hat1
-    icon: {fileID: 21300000, guid: e0264e299e9f7b5449afd103be8cd224, type: 3}
+    icon: {fileID: 21300000, guid: 47fd39b9b0b7d9b48b5217bdfab4f769, type: 3}
     price: 2
     maxPurchases: 0
     persistPurchase: 1
@@ -2074,7 +1975,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   - itemName: hat3
-    icon: {fileID: 21300000, guid: 751aa1b6637101946b2fdbb7aa27d6ad, type: 3}
+    icon: {fileID: 21300000, guid: f70d0b37589732d4288ba78f7873f72e, type: 3}
     price: 2
     maxPurchases: 0
     persistPurchase: 1

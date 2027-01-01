@@ -10,7 +10,8 @@ using UnityEngine.Events;
 /// Creates its own Canvas and TextMeshProUGUI at runtime - no manual UI setup required.
 /// Common use: Tutorial hints, dialogue systems, notification messages, score popups, or objective updates.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Action Display Text")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/display.html")]
 public class ActionDisplayText : MonoBehaviour
 {
     [Header("Text Settings")]

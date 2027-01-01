@@ -8,7 +8,8 @@ using UnityEngine.Events;
 /// Creates its own Canvas and Image at runtime - no manual UI setup required.
 /// Common use: Item pickup previews, achievement icons, cutscene frames, tutorial images, or inventory item displays.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Display Image")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/display.html")]
 public class ActionDisplayImage : MonoBehaviour
 {
     [Header("Image Settings")]

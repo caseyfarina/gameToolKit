@@ -71,6 +71,7 @@ public class InventorySlot
 ///
 /// Common use: Key collections, ammunition types, multi-resource systems, or collectible sets.
 /// </summary>
+[AddComponentMenu("EGTK/Game/Game Inventory Manager")]
 [HelpURL("https://caseyfarina.github.io/egtk-docs/inventory.html")]
 public class GameInventoryManager : MonoBehaviour
 {

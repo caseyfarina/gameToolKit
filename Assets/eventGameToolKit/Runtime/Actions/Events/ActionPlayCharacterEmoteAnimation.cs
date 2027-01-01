@@ -7,7 +7,9 @@ using UnityEngine.InputSystem;
 /// Plays character emote animations when pressing buttons. Students map keyboard/gamepad inputs to animator trigger parameters.
 /// Uses InputActionReference for easy dropdown selection of actions. Only supports Trigger parameters (for one-shot emote animations).
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionPlayCharacterEmoteAnimation")]
 public class ActionPlayCharacterEmoteAnimation : MonoBehaviour
 {
     [Header("Animator Setup")]

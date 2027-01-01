@@ -6,7 +6,9 @@ using System.Collections.Generic;
 /// Animates objects between multiple waypoint positions with loop and ping-pong modes.
 /// Common use: Moving platforms, elevators, patrol routes, floating islands, or rotating mechanisms.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionPlatformAnimator")]
 public class ActionPlatformAnimator : MonoBehaviour
 {
     [System.Serializable]

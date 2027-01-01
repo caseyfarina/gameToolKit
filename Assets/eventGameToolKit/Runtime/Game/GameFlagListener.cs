@@ -11,6 +11,7 @@ using UnityEngine.Events;
 ///
 /// Common use: restoring door/pickup/NPC state after a scene load.
 /// </summary>
+[AddComponentMenu("EGTK/Game/Game Flag Listener")]
 [HelpURL("https://caseyfarina.github.io/egtk-docs/multi-scene.html#flags")]
 public class GameFlagListener : MonoBehaviour
 {

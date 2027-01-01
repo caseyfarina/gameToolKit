@@ -16,14 +16,19 @@ The Event Game Toolkit is built around an **event-driven architecture** where st
 
 ### What's Included
 
-- **65 educational components** (100% XML-documented)
-- **28 custom Inspector editors** for student-friendly UI
-- **Comprehensive documentation** system
-- **DOTween integration** for professional animations
+- **75 components**, grouped under **EGTK** in the Add Component menu. Begin with the **Starter** group.
+- **Custom Inspectors** for the components that need them
+- **Example scenes** in `ExampleScenes/`
+
+Every component has a **?** button in the Inspector that opens its page on the docs site.
 
 ---
 
 ## 🚀 Installation
+
+### First: install DOTween
+
+The toolkit needs **DOTween (HOTween v2)**, which is free and **not included**. Get it from the [Unity Asset Store](https://assetstore.unity.com/packages/tools/animation/dotween-hotween-v2-27676), import it from **Window > Package Manager > My Assets**, and run its setup if it asks. Without it the toolkit's scripts will not compile.
 
 ### Method 1: Git URL (Recommended)
 
@@ -41,114 +46,17 @@ The Event Game Toolkit is built around an **event-driven architecture** where st
 
 ---
 
-## 📦 Components Library
+## 📦 Components
 
-### Input Components (Event Sources)
-Located in `Input/` folder:
-
-- **InputTriggerZone** - 3D collision detection with tag filtering
-- **InputKeyPress** - Simple key press events
-- **InputKeyCountdown** - Countdown system with UI display
-- **InputCheckpointZone** - Checkpoint trigger system
-- **InputMouseInteraction** - Mouse click/hover on 3D objects with optional modifier keys (Alt, Ctrl, Shift)
-- **InputFPMouseInteraction** - First-person reticle-based interaction with optional modifier keys
-- **InputOnStart** - Fire events on Awake or Start
-- **InputInteractionZone** - Proximity interaction zone
-- **InputActionEvent** - Unity Input System action wrapper
-- **InputQuitGame** - Application quit handler
-
-### Action Components (Event Targets)
-Located in `Actions/` folder:
-
-**Object Management:**
-- **ActionSpawnObject** - Spawn single objects
-- **ActionAutoSpawner** - Automatic spawning with random timing
-- **ActionRespawnPlayer** - Player respawn system
-
-**UI & Display:**
-- **ActionDisplayText** - Text display with DOTween animations
-- **ActionDisplayImage** - Image fading and scaling with DOTween
-- **ActionDialogueSequence** - Complete dialogue/visual novel system
-- **DialogueUIController** - Dialogue UI management
-
-**Decal Animation System:**
-- **ActionDecalSequence** - Frame-by-frame URP decal animation
-- **ActionDecalSequenceLibrary** - Manage multiple decal sequences
-- **ActionBlinkDecal** - Automatic blinking (material-based)
-- **ActionBlinkDecalOptimized** - Optimized blinking (texture-based)
-
-**Game Control:**
-- **ActionRestartScene** - Scene restart functionality
-- **ActionPlaySound** - Audio playback
-- **ActionEventSequencer** - Sequential event execution
-
-### Physics Systems
-Located in `Physics/` folder:
-
-**Player Controllers:**
-- **CharacterControllerCC** - Advanced third-person humanoid controller with moving platforms, slopes, dodge mechanics
-- **CharacterControllerFP** - First-person controller with mouse look (LateUpdate smoothing), cursor lock, slope detection, and moving platforms
-- **PhysicsBallPlayerController** - Simple physics ball controller
-- **PhysicsCharacterController** - Rigidbody-based character controller
-
-**AI Controllers:**
-- **PhysicsEnemyController** - AI chase behavior with configurable jump modes
-- **EnemyControllerCC** - CharacterController-based AI enemy
-
-**Physics Effects:**
-- **PhysicsBumper** - Advanced bumper with DOTween animations
-- **PhysicsPlatformStick** - Moving platform attachment
-- **PhysicsPlatformAnimator** - Physics-based platform movement
-
-### Game Management
-Located in `Game/` folder:
-
-- **GameStateManager** - Pause and victory state management
-- **GameTimerManager** - Comprehensive timer system (count-up/countdown)
-- **GameHealthManager** - Health system with thresholds, events, and optional self-contained UI
-- **GameCollectionManager** - Score/collection tracking with optional self-contained UI
-- **GameInventoryManager** - Multi-slot inventory with per-slot events and optional self-contained UI
-- **GameStoreManager** - Store system with persistent purchases
-- **GameFlagManager** - Named boolean flags that persist across scenes
-- **GameFlagListener** - Reacts to flag state on scene load and at runtime
-- **GameUIManager** - UI data display with animations
-- **GameAudioManager** - Audio system with mixer integration
-- **GameCameraManager** - Cinemachine camera switching
-- **GameCheckpointManager** - Persistent checkpoint system
-
-### Puzzle System
-Located in `Puzzle/` folder:
-
-- **PuzzleSwitch** - Multi-state switch component
-- **PuzzleSwitchChecker** - Verify switch state combinations
-
-### Animation System
-Located in `Animation/` folder:
-
-- **ActionAnimateTransform** - DOTween-based transform animation with AnimationCurve support
-
-### UI Components
-Located in `UI/` folder:
-
-- **FadeInFromBlackOnRestart** - Automatic scene transition fade
+The full list, with what each one does, is on the site: **[Component Reference](https://caseyfarina.github.io/egtk-docs/intro.html#reference)**
 
 ---
 
 ## 📖 Documentation
 
-### Online Documentation
-**[https://caseyfarina.github.io/egtk-docs/index.html](https://caseyfarina.github.io/egtk-docs/index.html)**
+**[https://caseyfarina.github.io/egtk-docs/](https://caseyfarina.github.io/egtk-docs/)**
 
-Full component reference, setup guides, and tutorials.
-
-### In-Package Documentation
-The package includes a **Script Documentation Generator** accessible via **Tools > Script Documentation Generator**. This creates an interactive Canvas-based UI showing all components organized by category with their functions and events.
-
-### Reference Files (included in package)
-- **CharacterControllerCC_Documentation.md** - Complete setup guide with Quick Start
-- **CharacterControllerFP_Documentation.md** - First-person controller setup guide
-- **DecalAnimationSystem_Documentation.md** - Complete URP decal guide
-- **ComponentQuickReference.md** - One-page component discovery guide for students
+The website is the only student documentation. Start with [Introduction & Quick Reference](https://caseyfarina.github.io/egtk-docs/intro.html).
 
 ---
 
@@ -174,7 +82,7 @@ Students create complex interactions by:
 ```
 InputTriggerZone (detects player)
   → onTriggerEnterEvent
-    → ActionSpawnObject.SpawnSinglePrefab() (spawns enemy)
+    → ActionSpawnObject.spawnSinglePrefab() (spawns enemy)
 ```
 
 ---
@@ -187,7 +95,7 @@ InputTriggerZone (detects player)
   - Input System 1.11.2+
   - TextMeshPro 3.0.6+
   - Cinemachine 3.1.2+
-  - DOTween FREE (included in package)
+  - DOTween FREE (installed separately, see Installation)
 
 ---
 
@@ -200,14 +108,6 @@ Scripts follow educational naming:
 - **Physics**[Purpose] - Movement systems (e.g., `PhysicsBumper`)
 - **Game**[Purpose] - Game managers (e.g., `GameHealthManager`)
 
-### XML Documentation
-All educational scripts (65/65) include XML documentation comments:
-```csharp
-/// <summary>
-/// Detects when objects with specific tags enter a trigger zone and fires events
-/// </summary>
-public class InputTriggerZone : MonoBehaviour
-```
 
 ---
 
@@ -251,7 +151,7 @@ This is an educational package. For bug reports or feature requests, please cont
 ## 📞 Support
 
 - **Online Docs:** [https://caseyfarina.github.io/egtk-docs/index.html](https://caseyfarina.github.io/egtk-docs/index.html)
-- **Component Questions:** Use the Script Documentation Generator (Tools menu) or ComponentQuickReference.md
+- **Component Questions:** Click the **?** button on the component
 - **Instructor Help:** Contact Casey Farina
 
 ---

@@ -8,7 +8,8 @@ using UnityEngine.InputSystem;
 /// Requires a Collider on the same GameObject.
 /// Common use: Dials, levers, spinning puzzles, or orientation controls.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Input/Input Click Rotate")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#InputClickRotate")]
 public class InputClickRotate : MonoBehaviour
 {
     public enum RotationAxis { WorldX, WorldY, WorldZ, LocalX, LocalY, LocalZ }

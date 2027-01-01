@@ -25,7 +25,8 @@ public struct TimelineEvent
 /// Triggers a sequence of timed events with configurable duration and looping.
 /// Common use: Cutscenes, timed puzzle sequences, wave spawners, tutorial sequences, or choreographed events.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Event Sequencer")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionEventSequencer")]
 public class ActionEventSequencer : MonoBehaviour
 {
     [Header("Timeline Settings")]
