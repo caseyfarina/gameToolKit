@@ -8,7 +8,6 @@ using TMPro;
 /// </summary>
 [RequireComponent(typeof(ActionDialogueSequence))]
 [AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
-[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
 [HelpURL("https://caseyfarina.github.io/egtk-docs/dialogue.html")]
 public class DialogueUIController : MonoBehaviour
 {

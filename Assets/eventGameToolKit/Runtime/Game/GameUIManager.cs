@@ -10,7 +10,6 @@ using DG.Tweening;
 /// Enable editor preview to see and adjust UI layout before runtime.
 /// </summary>
 [AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
-[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
 [HelpURL("https://caseyfarina.github.io/egtk-docs/ui.html#option-b")]
 public class GameUIManager : MonoBehaviour
 {

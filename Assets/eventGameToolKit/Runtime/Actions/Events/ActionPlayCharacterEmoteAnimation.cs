@@ -8,7 +8,6 @@ using UnityEngine.InputSystem;
 /// Uses InputActionReference for easy dropdown selection of actions. Only supports Trigger parameters (for one-shot emote animations).
 /// </summary>
 [AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
-[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
 [HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionPlayCharacterEmoteAnimation")]
 public class ActionPlayCharacterEmoteAnimation : MonoBehaviour
 {

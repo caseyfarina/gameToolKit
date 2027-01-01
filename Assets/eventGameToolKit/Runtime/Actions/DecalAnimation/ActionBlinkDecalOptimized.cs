@@ -10,7 +10,6 @@ using System.Collections;
 /// </summary>
 [RequireComponent(typeof(DecalProjector))]
 [AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
-[AddComponentMenu("")] // Hidden from Add Component; existing scenes keep working
 [HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#blink")]
 public class ActionBlinkDecalOptimized : MonoBehaviour
 {

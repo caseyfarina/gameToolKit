@@ -26,7 +26,9 @@ Every component has a **?** button in the Inspector that opens its page on the d
 
 ## 🚀 Installation
 
-### First: install DOTween
+**Working in the class project?** Everything is already installed. Skip this section.
+
+### Adding EGTK to another project: DOTween first
 
 The toolkit needs **DOTween (HOTween v2)**, which is free and **not included**. Get it from the [Unity Asset Store](https://assetstore.unity.com/packages/tools/animation/dotween-hotween-v2-27676), import it from **Window > Package Manager > My Assets**, and run its setup if it asks. Without it the toolkit's scripts will not compile.
 

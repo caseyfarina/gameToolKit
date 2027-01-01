@@ -11,6 +11,7 @@ Recent updates, refactorings, and improvements to the eventGameToolKit.
 - `[HelpURL]` points at a page section, or at `index.html#ComponentName`.
 - Phase 1 of `example-scene-audit.md` is done, with `ExampleSceneIntegrityTests` guarding it. It also covers projectileExample's pre-rename `onCountUpToThreshold` wiring, which the audit had missed.
 - `RestartScene()` on ActionRestartScene and GameStateManager now sets `GameData.IsRestart`.
+- Students receive the whole Unity project with packages installed, so the docs treat installing (DOTween first) as the exception.
 - GameStateManager's Escape quit stands down while CharacterControllerFP or lockMouseCursorToDisplay uses Escape.
 
 ---
