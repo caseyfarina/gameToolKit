@@ -781,6 +781,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7185881661071513880, guid: c6553b80e79ed144185d85ac3b71d9b4, type: 3}
+      propertyPath: onTriggerEnterEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1177469764}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -874,6 +878,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemy (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7185881661071513880, guid: c6553b80e79ed144185d85ac3b71d9b4, type: 3}
+      propertyPath: onTriggerEnterEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1177469764}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1263,6 +1271,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7185881661071513880, guid: c6553b80e79ed144185d85ac3b71d9b4, type: 3}
+      propertyPath: onTriggerEnterEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1177469764}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1441,19 +1453,7 @@ MonoBehaviour:
   lowHealthThreshold: 25
   onHealthChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1654729750}
-        m_TargetAssemblyTypeName: GameUIManager, EventGameToolkit.Runtime
-        m_MethodName: UpdateHealth
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onDamageReceived:
     m_PersistentCalls:
       m_Calls: []
@@ -1484,6 +1484,13 @@ MonoBehaviour:
   onRevived:
     m_PersistentCalls:
       m_Calls: []
+  showUI: 1
+  labelPrefix: 'Health: '
+  textPosition: {x: 60, y: -80}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  showBar: 1
+  barPosition: {x: 60, y: -135}
+  barSize: {x: 431, y: 20}
 --- !u!4 &1177469765
 Transform:
   m_ObjectHideFlags: 0
@@ -1688,6 +1695,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 7185881661071513880, guid: c6553b80e79ed144185d85ac3b71d9b4, type: 3}
+      propertyPath: onTriggerEnterEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1177469764}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1869,91 +1880,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1654729749
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1654729751}
-  - component: {fileID: 1654729750}
-  m_Layer: 0
-  m_Name: GameUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1654729750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654729749}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22a08d9805dc94c419ea917be1ee5a01, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EventGameToolkit.Runtime::GameUIManager
-  showScore: 0
-  showHealthText: 1
-  showHealthBar: 1
-  showTimer: 0
-  showInventory: 0
-  scorePosition: {x: 60, y: -40}
-  healthTextPosition: {x: 60, y: -80}
-  healthBarPosition: {x: 60, y: -134.8}
-  healthBarSize: {x: 430.8, y: 20}
-  timerPosition: {x: 60, y: -160}
-  inventoryPosition: {x: 60, y: -200}
-  scoreFontSize: 40
-  healthFontSize: 40
-  timerFontSize: 40
-  inventoryFontSize: 40
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  healthColorHigh: {r: 0, g: 1, b: 0, a: 1}
-  healthColorMid: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  healthColorLow: {r: 1, g: 0, b: 0, a: 1}
-  animateScore: 1
-  scoreAnimationDuration: 0.3
-  scorePunchStrength: 0.2
-  animateHealth: 1
-  healthAnimationDuration: 0.2
-  animateHealthText: 0
-  healthTextAnimationDuration: 0.3
-  animateTimer: 0
-  timerPulseInterval: 1
-  timerPulseStrength: 0.1
-  animateInventory: 1
-  inventoryAnimationType: 0
-  inventoryAnimationDuration: 0.3
-  inventoryAnimationStrength: 0.2
-  scorePrefix: 'Score: '
-  healthPrefix: 'Health: '
-  timerPrefix: 'Time: '
-  inventoryPrefix: 'Items: '
-  enableEditorPreview: 1
-  onUIUpdated:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!4 &1654729751
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654729749}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1664573393
 GameObject:
   m_ObjectHideFlags: 0
@@ -2027,7 +1953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b75e8baaaea1934486eb19b345e6cad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EventGameToolkit.Runtime::InputActionEvent
-  actionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  actionReference: {fileID: 1120369429361536294, guid: 43ec1a116c69b5a43b23a6c6e449fe68, type: 3}
   triggerOnPerformed: 1
   triggerOnStarted: 0
   triggerOnCanceled: 0
@@ -2158,19 +2084,7 @@ MonoBehaviour:
   stayInterval: 1
   onTriggerEnterEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameCollectionManager, EventGameToolkit.Runtime
-        m_MethodName: Increment
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 10
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onTriggerStayEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -2585,7 +2499,6 @@ SceneRoots:
   - {fileID: 1231405135}
   - {fileID: 1416522088}
   - {fileID: 450946720}
-  - {fileID: 1654729751}
   - {fileID: 687673916}
   - {fileID: 1290596924}
   - {fileID: 281505864}

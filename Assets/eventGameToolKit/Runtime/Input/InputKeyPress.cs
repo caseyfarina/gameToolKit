@@ -13,7 +13,8 @@ using UnityEngine.Events;
 /// fixed key, the same component also accepts a gamepad button or any other control, and
 /// you can add several bindings to one action.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html")]
+[AddComponentMenu("EGTK/Starter/Input Key Press")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#keys")]
 public class InputKeyPress : MonoBehaviour
 {
 

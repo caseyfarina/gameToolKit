@@ -8,6 +8,7 @@ using DG.Tweening;
 /// looping audio (music + ambient) and the shared SFX volume scalar that ActionPlaySound can opt into.
 /// Common use: Background music systems, ambient sound control, menu audio, or cinematic audio transitions.
 /// </summary>
+[AddComponentMenu("EGTK/Game/Game Audio Manager")]
 [HelpURL("https://caseyfarina.github.io/egtk-docs/audio.html")]
 public class GameAudioManager : MonoBehaviour
 {

@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 /// Confines the mouse cursor to the game window with toggle controls via Escape and mouse clicks.
 /// Common use: First-person games, strategy games requiring cursor confinement, or windowed game applications.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Utilities/Lock Mouse Cursor To Display")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#lockMouseCursorToDisplay")]
 public class lockMouseCursorToDisplay : MonoBehaviour
 {
     [SerializeField] private bool lockOnStart = true;

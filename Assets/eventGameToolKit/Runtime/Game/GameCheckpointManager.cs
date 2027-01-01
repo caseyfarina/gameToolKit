@@ -15,7 +15,8 @@ using UnityEngine.SceneManagement;
 /// 
 /// Common use: Platformer checkpoints, racing game lap markers, save points in adventure games.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Game/Game Checkpoint Manager")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/respawn.html#checkpoints")]
 public class GameCheckpointManager : MonoBehaviour, ISpawnPointProvider
 {
     private static GameCheckpointManager instance;

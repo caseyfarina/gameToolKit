@@ -6,7 +6,8 @@ using UnityEngine.Events;
 /// allowing students to switch between different facial animation sequences.
 /// Perfect for switching between expressions, dialogue states, and reactions.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Decal Sequence Library")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#library")]
 public class ActionDecalSequenceLibrary : MonoBehaviour
 {
     [Header("Sequence Library")]

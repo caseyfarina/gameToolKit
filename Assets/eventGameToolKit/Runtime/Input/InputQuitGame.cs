@@ -10,7 +10,8 @@ using UnityEngine.InputSystem;
 ///
 /// Common use: Exit buttons, quit menus, debug shortcuts.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html")]
+[AddComponentMenu("EGTK/Input/Input Quit Game")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#other-keys")]
 public class InputQuitGame : MonoBehaviour
 {
     [Tooltip("Quit when the Escape key is pressed. Turn this off to quit only from events.")]

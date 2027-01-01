@@ -13,7 +13,8 @@ using UnityEngine.Events;
 // No [RequireComponent(typeof(Collider))]: that forces a 3D collider, and Unity then
 // refuses to add a Collider2D, making 2D checkpoints impossible. Start() validates that
 // some trigger collider is present instead.
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Input/Input Checkpoint Zone")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/respawn.html#checkpoints")]
 public class InputCheckpointZone : MonoBehaviour
 {
     [Header("Checkpoint Settings")]

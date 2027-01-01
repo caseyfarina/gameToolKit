@@ -21,7 +21,8 @@ public enum ModifierKey
 /// For first-person games with a locked cursor, use InputFPMouseInteraction instead.
 /// Common use: Clickable buttons, interactive objects, hover tooltips, or selection systems.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Input Mouse Interaction")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#mouse")]
 public class InputMouseInteraction : MonoBehaviour
 {
     [Header("Interaction Settings")]

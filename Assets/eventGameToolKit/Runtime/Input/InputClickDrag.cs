@@ -8,7 +8,8 @@ using UnityEngine.InputSystem;
 /// Requires a Collider on the same GameObject.
 /// Common use: Puzzle pieces, sliders, object placement, drag-to-sort mechanics.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Input/Input Click Drag")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#InputClickDrag")]
 public class InputClickDrag : MonoBehaviour
 {
     public enum DragPlane

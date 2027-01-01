@@ -8,7 +8,8 @@ using System.Collections;
 /// Perfect for facial animations using texture-based eye decals.
 /// </summary>
 [RequireComponent(typeof(DecalProjector))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Actions/Action Blink Decal")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/decals.html#blink")]
 public class ActionBlinkDecal : MonoBehaviour
 {
     [Header("Decal Materials")]

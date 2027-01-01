@@ -4,6 +4,18 @@ Recent updates, refactorings, and improvements to the eventGameToolKit.
 
 ---
 
+## January 2027 - Simplification: menus, docs on the website, example scene fixes
+
+- All 76 MonoBehaviours carry `[AddComponentMenu]`. Five are hidden with an empty path: GameUIManager, ActionPlatformAnimator, ActionBlinkDecalOptimized, ActionPlayCharacterEmoteAnimation, DialogueUIController. No script was deleted, so existing scenes keep their components.
+- The Markdown guides moved to the docs site and were deleted from the package. `FutureRoadmap_Analysis.md` is now `.claude/docs/future-roadmap-analysis.md`.
+- `[HelpURL]` points at a page section, or at `index.html#ComponentName`.
+- Phase 1 of `example-scene-audit.md` is done, with `ExampleSceneIntegrityTests` guarding it. It also covers projectileExample's pre-rename `onCountUpToThreshold` wiring, which the audit had missed.
+- `RestartScene()` on ActionRestartScene and GameStateManager now sets `GameData.IsRestart`.
+- Students receive the whole Unity project with packages installed, so the docs treat installing (DOTween first) as the exception.
+- GameStateManager's Escape quit stands down while CharacterControllerFP or lockMouseCursorToDisplay uses Escape.
+
+---
+
 ## April 2026 - GameStateManager Quit On Escape
 
 ### New: Quit on Escape in GameStateManager

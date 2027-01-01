@@ -9,7 +9,8 @@ using UnityEngine.Events;
 /// Add objects to Targets to destroy other objects instead (or in addition).
 /// Common use: Clicking an object to remove it, destroying enemies on death, removing collectibles.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Action Destroy Object")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#ActionDestroyObject")]
 public class ActionDestroyObject : MonoBehaviour
 {
     [Tooltip("Automatically call DestroyObject when this GameObject is enabled. Useful for spawned effects that should clean themselves up.")]

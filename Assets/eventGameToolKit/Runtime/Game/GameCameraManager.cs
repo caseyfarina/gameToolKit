@@ -6,7 +6,8 @@ using Unity.Cinemachine;
 /// Switches between Cinemachine virtual cameras by name, ensuring only one is active at a time.
 /// Common use: Cutscene transitions, gameplay camera angles, boss fight cameras, or cinematic sequences.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Game/Game Camera Manager")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#GameCameraManager")]
 public class GameCameraManager : MonoBehaviour
 {
     [System.Serializable]

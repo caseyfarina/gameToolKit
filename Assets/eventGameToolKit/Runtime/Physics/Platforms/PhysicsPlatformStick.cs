@@ -8,7 +8,8 @@ using UnityEditor;
 /// Common use: Players on elevators, objects on conveyor belts, characters on moving trains, or rotating platforms.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Physics/Physics Platform Stick")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#PhysicsPlatformStick")]
 public class PhysicsPlatformStick : MonoBehaviour
 {
     [Header("Platform Detection")]

@@ -12,7 +12,8 @@ using DG.Tweening;
 /// </summary>
 // No [RequireComponent(typeof(Collider))]: it forces a 3D collider, and Unity then
 // refuses to add a Collider2D, making 2D interaction zones impossible.
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Starter/Input Interaction Zone")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/input.html#zones")]
 public class InputInteractionZone : MonoBehaviour
 {
     /// <summary>How interaction is initiated</summary>

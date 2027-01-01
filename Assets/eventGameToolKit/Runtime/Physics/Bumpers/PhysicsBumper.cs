@@ -15,7 +15,8 @@ using UnityEditor;
 /// Common use: Bounce pads, pinball bumpers, launch mechanisms, or trampoline effects.
 /// </summary>
 [RequireComponent(typeof(Collider))]
-[HelpURL("https://caseyfarina.github.io/egtk-docs/")]
+[AddComponentMenu("EGTK/Physics/Physics Bumper")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#PhysicsBumper")]
 public class PhysicsBumper : MonoBehaviour
 {
     [Header("Bumper Tag")]

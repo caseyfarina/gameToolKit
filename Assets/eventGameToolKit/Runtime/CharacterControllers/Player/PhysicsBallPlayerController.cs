@@ -6,7 +6,8 @@ using UnityEngine.Events;
 /// Physics-based player controller for rolling ball movement with camera-relative controls.
 /// Common use: Rolling ball games, marble platformers, physics-based puzzles, or Katamari-style games.
 /// </summary>
-[HelpURL("https://caseyfarina.github.io/egtk-docs/character-controllers.html")]
+[AddComponentMenu("EGTK/Advanced/Physics Ball Player Controller")]
+[HelpURL("https://caseyfarina.github.io/egtk-docs/index.html#PhysicsBallPlayerController")]
 public class PhysicsBallPlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
