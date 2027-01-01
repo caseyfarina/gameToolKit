@@ -21,7 +21,9 @@ public static class GenerateExampleAssets
     private const string Root = "Assets/eventGameToolKit/ExampleScenes/GeneratedAssets";
     private const string DecalRoot = Root + "/Decals";
 
+#if EGTK_DEV
     [MenuItem("EGTK/Generate Example Assets")]
+#endif
     public static void Generate()
     {
         EnsureFolder();
@@ -79,12 +81,7 @@ public static class GenerateExampleAssets
         MakeMaterial(decalShader, $"{DecalRoot}/Mat_EyeClosed.mat",
             SaveTexture($"{DecalRoot}/Tex_EyeClosed.png", MakeEyeTexture(open: false)));
 
-        // Station 2 — ActionBlinkDecalOptimized: one material, two textures swapped on it.
-        Texture2D optOpen = SaveTexture($"{DecalRoot}/Tex_OptimizedEyeOpen.png", MakeEyeTexture(open: true));
-        SaveTexture($"{DecalRoot}/Tex_OptimizedEyeClosed.png", MakeEyeTexture(open: false));
-        MakeMaterial(decalShader, $"{DecalRoot}/Mat_OptimizedBase.mat", optOpen);
-
-        // Station 3 — ActionDecalSequence: a 4-frame rotating wedge "flipbook", blue.
+        // Station 2 — ActionDecalSequence: a 4-frame rotating wedge "flipbook", blue.
         Color blue = new Color(0.25f, 0.45f, 0.9f);
         for (int i = 0; i < 4; i++)
         {
@@ -93,7 +90,7 @@ public static class GenerateExampleAssets
                 SaveTexture($"{DecalRoot}/Tex_SeqFrame{i + 1}.png", MakeWedgeTexture(blue, angle)));
         }
 
-        // Station 4 — ActionDecalSequenceLibrary: three 3-frame sequences, each its own colour.
+        // Station 3 — ActionDecalSequenceLibrary: three 3-frame sequences, each its own colour.
         MakeLibrarySequenceMaterials(decalShader, "LibA", new Color(0.9f, 0.55f, 0.2f));  // orange
         MakeLibrarySequenceMaterials(decalShader, "LibB", new Color(0.85f, 0.25f, 0.75f)); // magenta
         MakeLibrarySequenceMaterials(decalShader, "LibC", new Color(0.3f, 0.75f, 0.35f));  // green
@@ -304,8 +301,8 @@ public static class GenerateExampleAssets
     // ---- Animator ------------------------------------------------------------------
 
     /// <summary>
-    /// A controller with one bool and one trigger, so ActionTriggerAnimatorParameter and
-    /// ActionPlayCharacterEmoteAnimation have something real to drive.
+    /// A controller with one bool and one trigger, so ActionTriggerAnimatorParameter
+    /// has something real to drive.
     /// </summary>
     private static void BuildAnimator()
     {

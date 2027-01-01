@@ -61,7 +61,9 @@ public static class BuildInputTestScene
         UnityEditor.Events.UnityEventTools.AddVoidPersistentListener(evt, call);
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild Input Test Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(

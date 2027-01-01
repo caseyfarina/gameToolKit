@@ -16,7 +16,7 @@ The Event Game Toolkit is built around an **event-driven architecture** where st
 
 ### What's Included
 
-- **75 components**, grouped under **EGTK** in the Add Component menu. Begin with the **Starter** group.
+- **72 components**, grouped under **EGTK** in the Add Component menu. Begin with the **Starter** group.
 - **Custom Inspectors** for the components that need them
 - **Example scenes** in `ExampleScenes/`
 

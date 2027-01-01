@@ -480,19 +480,6 @@ onDeath?.Invoke();
 // No code coupling!
 ```
 
-### UI-Data Integration
-
-```csharp
-// GameUIManager automatically updates from managers
-public void UpdateScore(int newScore)
-{
-    scoreText.text = $"Score: {newScore}";
-    scoreText.transform.DOPunchScale(Vector3.one * 0.1f, 0.3f);
-}
-
-// Called by GameCollectionManager.onScoreChanged event
-```
-
 ### Audio-State Integration
 
 ```csharp
@@ -690,7 +677,7 @@ public class ActionPlatformAnimator : MonoBehaviour
 }
 ```
 
-See [Documentation Generator Guide](documentation-generator.md) for complete XML requirements.
+See [CLAUDE.md § Documentation Strategy](../../CLAUDE.md) for where XML comments are still wanted.
 
 #### 7. **Follow Naming Convention**
 - `Input*` for event sources

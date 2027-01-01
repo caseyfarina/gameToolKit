@@ -79,7 +79,9 @@ public static class BuildPhysics3DScene
         pi.notificationBehavior = PlayerNotifications.SendMessages;
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild 3D Physics Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(

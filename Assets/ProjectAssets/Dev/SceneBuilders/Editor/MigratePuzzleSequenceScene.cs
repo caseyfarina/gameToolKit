@@ -34,7 +34,9 @@ public static class MigratePuzzleSequenceScene
     // Order the player must step on the pads. Names are the hand-placed switches.
     private static readonly string[] SequenceOrder = { "switch (2)", "switch", "switch (1)" };
 
+#if EGTK_DEV
     [MenuItem("EGTK/Migrate puzzleExample (add Sequence Checker)")]
+#endif
     public static void Migrate()
     {
         var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

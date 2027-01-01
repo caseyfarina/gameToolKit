@@ -4,6 +4,16 @@ Recent updates, refactorings, and improvements to the eventGameToolKit.
 
 ---
 
+## January 2027 - Redundant scripts deleted, Unity samples removed
+
+- Deleted between semesters: GameUIManager, ActionBlinkDecalOptimized, ActionPlayCharacterEmoteAnimation, and the Script Documentation Generator with its scene. Package tag `v1.0.0` still has them.
+- ActionPlatformAnimator stays hidden until someone confirms in Unity that PhysicsCharacterController rides a PhysicsPlatformAnimator platform (lane B of Example3D_PlatformPairing).
+- `ProjectAssets/ThirdParty` went from about 234 MB to under 2 MB. The StarterAssets greybox level pieces and footstep sounds stay. Cinemachine and Shader Graph samples can be imported again from Package Manager.
+- `checkerboard.png` moved next to `flatShadedLit.shadergraph`, which uses it.
+- Scene-builder menu commands only appear with the `EGTK_DEV` scripting define, so students do not see them.
+
+---
+
 ## January 2027 - Simplification: menus, docs on the website, example scene fixes
 
 - All 76 MonoBehaviours carry `[AddComponentMenu]`. Five are hidden with an empty path: GameUIManager, ActionPlatformAnimator, ActionBlinkDecalOptimized, ActionPlayCharacterEmoteAnimation, DialogueUIController. No script was deleted, so existing scenes keep their components.

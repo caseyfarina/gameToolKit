@@ -103,7 +103,9 @@ public static class BuildPlatformPairingScene
         pi.notificationBehavior = PlayerNotifications.SendMessages;
     }
 
+#if EGTK_DEV
     [MenuItem("EGTK/Rebuild Platform Pairing Scene")]
+#endif
     public static void Build()
     {
         _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(

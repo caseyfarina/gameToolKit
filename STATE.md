@@ -56,10 +56,6 @@ excludes them explicitly.
 
 ## Known issues
 
-- **Packaging**: four assets in `ProjectAssets/ThirdParty/` are referenced by shipped package
-  content, so a Package Manager install has a missing texture and two example scenes with
-  missing assets. Does not affect students who receive the whole project.
-  See CLAUDE.md § Known Issues. The planned robot copy is a deliberate, separate decision.
 - **`Example3D_Physics` far-lane labels are undersized** — BALL LANE and its two callouts.
   Fix by passing a larger `size` for the far-lane labels, as PlatformPairing does.
 - 3D scene *feel* (ball rolling, enemy chasing, crates pushing) still needs a human at the
